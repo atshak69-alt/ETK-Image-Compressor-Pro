@@ -1,4 +1,7 @@
 <a href='https://www.saashub.com/etk-image-compressor-pro?utm_source=badge&utm_campaign=badge&utm_content=etk-image-compressor-pro&badge_variant=color&badge_kind=approved' target='_blank'><img src="https://cdn-b.saashub.com/img/badges/approved-color.png?v=1" alt="ETK Image Compressor Pro badge" style="max-width: 150px;"/></a>
+<a href="https://www.freesoftwarex.com/etk-image-compressor-pro" target="_blank" rel="noopener">
+  <img src="https://www.freesoftwarex.com/fsx-badge-dark.svg" alt="ETK image compressor pro — Listed on FreeSoftwareX" width="200" height="56" loading="lazy">
+</a>
 [![Version](https://img.shields.io/badge/version-1.5-blue)](https://github.com/atshak69-alt/ETK-Image-Compressor-Pro)
 [![Platform](https://img.shields.io/badge/platform-Windows%207%2F8%2F10%2F11-green)](https://github.com/atshak69-alt/ETK-Image-Compressor-Pro)
 [![License](https://img.shields.io/badge/license-Pro-orange)](https://github.com/atshak69-alt/ETK-Image-Compressor-Pro)
