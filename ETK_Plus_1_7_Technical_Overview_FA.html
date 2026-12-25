@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="معرفی فنی موتور پردازش تصویر ETK+ نسخه ۱.۷، روش ارزیابی و مجموعه فایل‌های آزمون">
+<title>ETK+ 1.7 | معرفی فنی و نتایج ارزیابی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root{
+ --bg:#08111f;--surface:#101e31;--surface2:#14263d;--line:#263b56;
+ --gold:#e5b85c;--gold2:#f4d894;--text:#edf3fb;--muted:#aebdd0;
+ --teal:#68d5c2;--blue:#8eb8ff;--shadow:0 24px 70px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#07101d 0%,#0b1728 50%,#08111f 100%);color:var(--text);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:2}
+a{color:var(--gold2);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{width:min(1120px,calc(100% - 40px));margin:auto}
+.topbar{border-bottom:1px solid rgba(229,184,92,.22);background:rgba(7,16,29,.82);backdrop-filter:blur(14px);position:sticky;top:0;z-index:10}
+.topbar .container{height:68px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:.3px}
+.brand-mark{width:34px;height:34px;border:1.5px solid var(--gold);border-radius:11px;display:grid;place-items:center;color:var(--gold);font-size:15px}
+.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500;line-height:1.3}
+.topnav{display:flex;gap:20px;font-size:12px;color:var(--muted)}
+.hero{padding:86px 0 64px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(229,184,92,.12);border-radius:50%;pointer-events:none}
+.hero:before{width:560px;height:560px;left:-240px;top:-210px}
+.hero:after{width:390px;height:390px;left:-155px;top:-125px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold2);font-size:12px;font-weight:700;letter-spacing:.4px}
+.eyebrow:before{content:"";width:24px;height:1px;background:var(--gold)}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.35;margin:18px 0 12px;font-weight:800;max-width:780px}
+h1 span{color:var(--gold)}
+.lead{font-size:18px;color:var(--muted);max-width:760px;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.pill{border:1px solid var(--line);background:rgba(20,38,61,.7);border-radius:999px;padding:5px 13px;color:#d9e3f0;font-size:11px}
+.hero-visual{margin-top:54px;background:linear-gradient(135deg,#132944,#0d1b2d);border:1px solid #29415f;border-radius:26px;padding:30px;box-shadow:var(--shadow)}
+.visual-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;color:var(--muted);font-size:12px}
+.visual-head strong{color:var(--gold2);font-weight:700}
+.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:center}
+.step{position:relative;text-align:center;padding:18px 8px 14px;border:1px solid #304965;border-radius:17px;background:rgba(7,17,31,.45)}
+.step:not(:last-child):after{content:"";position:absolute;left:-15px;top:34px;width:17px;height:2px;background:var(--teal)}
+.step svg{width:30px;height:30px;color:var(--gold);margin-bottom:7px}
+.step b{display:block;font-size:13px}
+.step small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+main{padding-bottom:70px}
+section{padding:48px 0;scroll-margin-top:82px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px}
+.kicker{font-size:11px;color:var(--gold);font-weight:700}
+h2{font-size:27px;line-height:1.5;margin:3px 0 0}
+.section-note{font-size:12px;color:var(--muted);max-width:380px}
+p{margin:0 0 14px;color:#d6e0ed}
+.grid{display:grid;gap:16px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.card{background:linear-gradient(145deg,rgba(20,38,61,.94),rgba(14,28,46,.96));border:1px solid var(--line);border-radius:20px;padding:22px}
+.card h3{margin:0 0 8px;font-size:16px}
+.card p{font-size:13px;color:var(--muted);margin:0}
+.iconbox{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(229,184,92,.1);border:1px solid rgba(229,184,92,.25);color:var(--gold);margin-bottom:15px}
+.iconbox svg{width:22px;height:22px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:22px}
+.flow-item{background:#0b192a;border:1px solid #29415d;border-radius:14px;padding:16px 10px;text-align:center}
+.flow-item strong{display:block;color:var(--gold);font-size:19px}
+.flow-item span{font-size:11px;color:#dce6f2}
+.callout{border-right:3px solid var(--teal);background:rgba(104,213,194,.07);padding:17px 20px;border-radius:12px;color:#dce9ef;font-size:13px;margin-top:18px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.metric{border:1px solid var(--line);border-radius:18px;padding:22px;background:linear-gradient(145deg,#152941,#0f1d30)}
+.metric strong{display:block;color:var(--gold2);font-size:29px;line-height:1.4}
+.metric span{font-size:12px;color:var(--muted)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.compare .card{min-height:180px}
+.label{display:inline-block;font-size:10px;font-weight:700;border-radius:99px;padding:3px 10px;margin-bottom:12px}
+.label.teal{background:rgba(104,213,194,.12);color:var(--teal)}
+.label.blue{background:rgba(142,184,255,.12);color:var(--blue)}
+.sample-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sample-card{border:1px solid var(--line);border-radius:20px;padding:24px;background:#101e31}
+.sample-card h3{font-size:17px;margin:0 0 8px}
+.sample-card .format{font-size:10px;color:var(--gold);font-weight:700;letter-spacing:.5px}
+.sample-card p{font-size:13px;color:var(--muted)}
+.sample-mode{padding:14px 15px;border-radius:13px;background:#0b192a;margin-top:12px}
+.sample-mode b{display:block;font-size:13px;margin-bottom:4px}
+.sample-mode span{font-size:12px;color:var(--muted)}
+.note{font-size:12px;color:var(--muted)}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:10px 0}
+.footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:11px}
+.footer .container{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:760px){
+ .topnav{display:none}.hero{padding:55px 0 38px}
+ .pipeline{grid-template-columns:1fr;gap:8px}.step{display:flex;align-items:center;text-align:right;gap:12px;padding:10px 14px}
+ .step svg{margin:0}.step:not(:last-child):after{display:none}
+ .grid.two,.grid.three,.compare,.sample-layout{grid-template-columns:1fr}
+ .flow{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr}
+ .section-head{display:block}.section-note{margin-top:8px}
+}
+@media print{
+ @page{size:A4;margin:16mm 15mm}
+ body{background:#fff;color:#152235;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .topbar{position:static;background:#0b1728}
+ .container{width:100%}.hero{padding:35px 0}
+ section{padding:25px 0;break-inside:avoid}
+ .card,.hero-visual,.metric,.sample-card{break-inside:avoid}
+ .topnav{display:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="container">
+  <div class="brand"><div class="brand-mark">ETK</div><div>ETK SOFTWARE<small>IMAGE PROCESSING TECHNOLOGY</small></div></div>
+  <nav class="topnav"><a href="#overview">معرفی</a><a href="#technology">فناوری</a><a href="#evaluation">ارزیابی</a><a href="#samples">فایل‌های نمونه</a></nav>
+ </div>
+</header>
+
+<div class="hero" id="overview">
+ <div class="container">
+  <div class="eyebrow">معرفی فنی موتور پردازش تصویر</div>
+  <h1>ETK+ <span>نسخه ۱.۷</span></h1>
+  <p class="lead">رویکردی فراتر از فشرده‌سازی؛ تحلیل محتوای تصویر، بهینه‌سازی و بازسازی خروجی با تمرکز بر حفظ کیفیت بصری.</p>
+  <div class="hero-meta"><span class="pill">هسته توسعه‌یافته با C#</span><span class="pill">یکپارچه‌شده در ETK Image Compressor Pro</span><span class="pill">ارزیابی بصری و مقایسه‌ای</span></div>
+
+  <div class="hero-visual">
+   <div class="visual-head"><strong>نمای مفهومی فرایند ETK+</strong><span>جریان کلی پردازش</span></div>
+   <div class="pipeline">
+    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><b>ورودی</b><small>تصویر اولیه</small></div>
+    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M8 11h6M11 8v6"/></svg><b>تحلیل</b><small>پیکسل‌ها و الگوها</small></div>
+    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="2" fill="#101e31"/><circle cx="15" cy="12" r="2" fill="#101e31"/><circle cx="10" cy="19" r="2" fill="#101e31"/></svg><b>پردازش</b><small>متناسب با محتوا</small></div>
+    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 17 9 12l3 3 7-8"/><path d="M14 7h5v5"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg><b>بازسازی</b><small>بهینه‌سازی خروجی</small></div>
+    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg><b>خروجی</b><small>فایل بهینه‌شده</small></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<main class="container">
+<section id="technology">
+ <div class="section-head"><div><div class="kicker">01 / TECHNOLOGY</div><h2>ساختار و رویکرد فنی</h2></div><div class="section-note">توضیح عملکرد در سطح معماری و قابلیت‌ها، بدون افشای جزئیات اختصاصی پیاده‌سازی.</div></div>
+ <p>ETK+ یک موتور پردازش تصویر توسعه‌یافته با زبان C# است که در محصول ETK Image Compressor Pro به‌کار گرفته شده است. رویکرد آن بر تحلیل چندمرحله‌ای تصویر و بازسازی خروجی استوار است؛ بنابراین هدف صرفاً کاهش حجم فایل نیست، بلکه تلاش می‌شود ویژگی‌های بصری مهم تصویر نیز در فرایند بهینه‌سازی حفظ شوند.</p>
+ <div class="flow">
+  <div class="flow-item"><strong>۱</strong><span>دریافت تصویر</span></div>
+  <div class="flow-item"><strong>۲</strong><span>تحلیل پیکسل‌ها و الگوها</span></div>
+  <div class="flow-item"><strong>۳</strong><span>شناسایی ویژگی‌های بصری</span></div>
+  <div class="flow-item"><strong>۴</strong><span>پردازش و بازسازی</span></div>
+  <div class="flow-item"><strong>۵</strong><span>تولید خروجی بهینه</span></div>
+ </div>
+ <div class="grid two" style="margin-top:18px">
+  <article class="card"><div class="iconbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4zM4 9h16M9 4v16"/></svg></div><h3>تحلیل ساختار تصویر</h3><p>بررسی اطلاعات پیکسلی و الگوهای تصویر برای شناسایی خطوط، لبه‌ها، رنگ‌ها، بافت‌ها و نواحی دارای نویز یا آرتیفکت.</p></article>
+  <article class="card"><div class="iconbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12s3-7 9-7 9 7 9 7-3 7-9 7-9-7-9-7Z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>پردازش متناسب با محتوا</h3><p>توجه به ویژگی‌های بخش‌های مختلف تصویر به‌جای اعمال یک تغییر یکنواخت بر تمام نواحی آن.</p></article>
+  <article class="card"><div class="iconbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 16 5-5 4 3 7-8"/><path d="M14 6h6v6"/></svg></div><h3>بازسازی خروجی</h3><p>استفاده از تصویر ورودی به‌عنوان مرجع برای بازسازی و بهینه‌سازی خروجی با هدف ایجاد تعادل میان حجم فایل و کیفیت ادراکی.</p></article>
+  <article class="card"><div class="iconbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>کنترل کیفیت پردازش</h3><p>وجود سطوح کیفیت و تنظیمات پردازش برای کنترل میزان بهینه‌سازی متناسب با نیاز و نوع خروجی موردنظر.</p></article>
+ </div>
+</section>
+
+<section>
+ <div class="section-head"><div><div class="kicker">02 / CAPABILITIES</div><h2>قابلیت‌های اصلی</h2></div></div>
+ <div class="grid three">
+  <article class="card"><h3>حفظ خطوط و جزئیات</h3><p>تمرکز بر لبه‌ها، نوشتار و الگوهای ظریف برای کاهش محوشدگی و افت جزئیات.</p></article>
+  <article class="card"><h3>مدیریت رنگ و گرادیان</h3><p>بهینه‌سازی رنگ‌ها و گرادیان‌ها با هدف حفظ پیوستگی و جلوگیری از تغییرات بصری نامطلوب.</p></article>
+  <article class="card"><h3>کاهش نویز و آرتیفکت</h3><p>کاهش نویز و آثار ناخواسته‌ای که در تصویر وجود دارند یا در اثر فشرده‌سازی نمایان می‌شوند.</p></article>
+  <article class="card"><h3>پردازش بافت‌ها</h3><p>توجه به بافت‌ها و الگوهای تکرارشونده برای حفظ ظاهر طبیعی‌تر تصویر.</p></article>
+  <article class="card"><h3>سطوح کیفیت قابل تنظیم</h3><p>امکان انتخاب میزان پردازش و کنترل تعادل میان حجم فایل و کیفیت بصری.</p></article>
+  <article class="card"><h3>پشتیبانی از تصاویر بزرگ</h3><p>محصول میزبان از تصاویر تا وضوح 8K، معادل 7680×4320 پیکسل، پشتیبانی می‌کند.</p></article>
+ </div>
+ <div class="callout">ETK+ در محصول ETK Image Compressor Pro برای فرمت‌های PNG، JPEG، WebP، GIF و TIFF به‌کار گرفته شده است.</div>
+</section>
+
+<section id="evaluation">
+ <div class="section-head"><div><div class="kicker">03 / EVALUATION</div><h2>آزمون‌ها و روش ارزیابی</h2></div><div class="section-note">نتایج زیر به تصاویر و شرایط آزمایش‌شده مربوط‌اند و به‌منزله تضمین نتیجه یکسان برای تمام تصاویر نیستند.</div></div>
+ <p>در آزمون‌های مقایسه‌ای، خروجی ETK+ 1.7 با ابزارهای Squoosh، iLoveIMG و JPEGCompress بررسی شده است. ارزیابی با مشاهده مستقیم تصاویر و مقایسه اسلایدری قبل و بعد انجام شده تا تفاوت‌های ظاهری، به‌ویژه در بزرگ‌نمایی و جزئیات، قابل بررسی باشند.</p>
+ <div class="metrics">
+  <div class="metric"><strong>بیش از ۶۰٪</strong><span>کاهش حجم در آزمون No Change روی نمونه آزمایش‌شده</span></div>
+  <div class="metric"><strong>۳ ابزار</strong><span>ابزارهای استفاده‌شده در مقایسه رقابتی</span></div>
+  <div class="metric"><strong>۱۰۰ سطح</strong><span>سطوح کیفیت قابل تنظیم در موتور</span></div>
+ </div>
+ <div class="compare">
+  <article class="card"><span class="label teal">NO CHANGE</span><h3>حالت بدون تغییر عمدی در ظاهر</h3><p>در این حالت هدف، اعمال‌نکردن تغییرات عمدی در ظاهر تصویر است. در آزمون انجام‌شده، بیش از ۶۰ درصد کاهش حجم به دست آمده و کیفیت بصری خروجی نیز در ارزیابی مشاهده‌ای نسبت به تصویر اصلی بهتر ارزیابی شده است.</p></article>
+  <article class="card"><span class="label blue">COMPRESS</span><h3>حالت فشرده‌سازی</h3><p>در این حالت، پردازش با تنظیم کاهش کیفیت ۲۵ درصدی انجام شده است تا رفتار موتور در این سطح از فشرده‌سازی بررسی شود.</p></article>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>نحوه تفسیر معیار SSIM</h3>
+  <p>SSIM میزان شباهت ساختاری میان تصویر مرجع و خروجی را اندازه‌گیری می‌کند. از آنجا که ETK+ ممکن است نویز و آرتیفکت‌ها را حذف کند یا تغییرات هدفمندی در ظاهر تصویر ایجاد کند، امتیاز SSIM به‌تنهایی لزوماً با برداشت انسانی از کیفیت بصری هم‌راستا نیست. بنابراین در ارزیابی این نسخه، مقایسه بصری مستقیم نیز مبنای بررسی قرار گرفته است. پایین‌تر بودن امتیاز SSIM به‌تنهایی اثبات‌کننده کیفیت بهتر نیست و باید در کنار مشاهده نمونه‌ها تفسیر شود.</p>
+ </div>
+</section>
+
+<section id="samples">
+ <div class="section-head"><div><div class="kicker">04 / TEST FILES</div><h2>مجموعه فایل‌های نمونه ارسالی</h2></div><div class="section-note">دو مجموعه با فرمت‌ها و هدف‌های مقایسه‌ای متفاوت تهیه شده‌اند.</div></div>
+ <div class="sample-layout">
+  <article class="sample-card">
+   <div class="format">SET 01 · WEBP</div>
+   <h3>سه تصویر برگرفته از محصولات دیجی‌کالا</h3>
+   <p>سه تصویر از صفحات محصولات دیجی‌کالا انتخاب شده‌اند و برای هر تصویر، دو حالت پردازشی در نظر گرفته شده است:</p>
+   <div class="sample-mode"><b style="color:var(--teal)">No Change</b><span>هدف، اعمال‌نکردن تغییرات عمدی در ظاهر تصویر است. در آزمون انجام‌شده، بیش از ۶۰ درصد کاهش حجم و بهبود کیفیت بصری نسبت به تصویر اصلی مشاهده شده است.</span></div>
+   <div class="sample-mode"><b style="color:var(--blue)">Compress</b><span>فشرده‌سازی با تنظیم کاهش کیفیت ۲۵ درصدی برای بررسی عملکرد موتور در این سطح از فشرده‌سازی.</span></div>
+   <div class="divider"></div>
+   <p class="note">اهمیت این نمونه‌ها در آن است که تصاویر منتشرشده در فروشگاه‌های آنلاین معمولاً پیش‌تر نیز فشرده شده‌اند. فشرده‌سازی مجدد چنین تصاویری می‌تواند افت کیفیت بیشتری ایجاد کند؛ ازاین‌رو این مجموعه برای بررسی عملکرد ETK+ روی تصاویر از پیش فشرده‌شده نیز اهمیت دارد.</p>
+  </article>
+  <article class="sample-card">
+   <div class="format">SET 02 · JPEG</div>
+   <h3>مقایسه مستقیم با ابزارهای رقیب</h3>
+   <p>یک مجموعه جداگانه از فایل‌های JPEG برای مقایسه مستقیم ETK+ با ابزارهای زیر آماده و ارسال شده است:</p>
+   <div class="sample-mode"><b>Squoosh</b><span>مقایسه حجم خروجی و کیفیت بصری</span></div>
+   <div class="sample-mode"><b>iLoveIMG</b><span>مقایسه حجم خروجی و کیفیت بصری</span></div>
+   <div class="sample-mode"><b>JPEGCompress</b><span>مقایسه حجم خروجی و کیفیت بصری</span></div>
+   <div class="divider"></div>
+   <p class="note">در تصاویر آزمایش‌شده، خروجی ETK+ حجم کمتری داشته و از نظر ارزیابی بصری، کیفیت ادراکی مطلوب‌تری نسبت به ابزارهای مقایسه‌شده نشان داده است. نتیجه به نمونه‌ها و تنظیمات آزمون وابسته است.</p>
+  </article>
+ </div>
+</section>
+
+<section>
+ <div class="section-head"><div><div class="kicker">05 / DEPLOYMENT</div><h2>وضعیت توسعه و یکپارچه‌سازی</h2></div></div>
+ <div class="grid two">
+  <article class="card"><h3>فناوری و هسته پردازش</h3><p>هسته ETK+ با C# توسعه داده شده و در ETK Image Compressor Pro مورد استفاده قرار گرفته است. جزئیات کتابخانه‌ها و اجزای اختصاصی پیاده‌سازی، در مرحله بررسی فنی و در چارچوب اطلاعات قابل ارائه بررسی خواهند شد.</p></article>
+  <article class="card"><h3>API و SDK</h3><p>در این معرفی ادعایی مبنی بر آماده‌بودن API یا SDK مستندشده مطرح نمی‌شود. رابط موردنیاز می‌تواند متناسب با معماری و زیرساخت مقصد طراحی و توسعه داده شود.</p></article>
+  <article class="card"><h3>سرعت و مصرف منابع</h3><p>برای سرعت پردازش و مصرف منابع، عددی که با شرایط آزمون مستند نشده باشد ارائه نمی‌شود. این شاخص‌ها باید با سخت‌افزار، اندازه تصاویر و تنظیمات اجرایی مشخص اندازه‌گیری شوند.</p></article>
+  <article class="card"><h3>مقیاس‌پذیری و پردازش هم‌زمان</h3><p>ظرفیت پردازش هم‌زمان به معماری استقرار و منابع زیرساخت وابسته است. ارزیابی قابل اتکا نیازمند آزمون بار در محیط و شرایط موردنظر شریک فنی است.</p></article>
+ </div>
+ <div class="callout">برای بررسی مواردی مانند وابستگی‌های اجرایی، اعتبارسنجی مجوز و الزامات امنیت و حریم خصوصی، لازم است مدل استقرار و شیوه یکپارچه‌سازی موردنظر مشخص شود تا پاسخ فنی دقیق و قابل استناد ارائه شود.</div>
+</section>
+
+<section>
+ <div class="section-head"><div><div class="kicker">06 / NEXT DISCUSSION</div><h2>ادامه بررسی فنی</h2></div></div>
+ <p>ETK+ به‌عنوان بخشی از محصول ETK Image Compressor Pro توسعه یافته و در حال استفاده است. نسخه ۱.۷ نیز با تمرکز بر بهبود فرایند پردازش و کیفیت خروجی آماده ارائه شده است. پس از انتشار نسخه در Microsoft Store، پیوند آن برای بررسی و آزمایش مستقیم ارسال خواهد شد.</p>
+ <p>در صورت نیاز به اطلاعات فنی تکمیلی یا تمایل به برگزاری جلسه با کارشناسان فنی، امکان ادامه بررسی و پاسخ‌گویی به پرسش‌های تخصصی وجود دارد.</p>
+</section>
+</main>
+
+<footer class="footer">
+ <div class="container"><span><strong style="color:var(--gold2)">ETK SOFTWARE</strong> · ETK+ 1.7</span><span>معرفی فنی و مجموعه آزمون‌ها</span></div>
+</footer>
+</body>
+</html>
